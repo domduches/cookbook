@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fish Tacos façon Baja à la Sole</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #fcf8f2;
+            --card-bg: #ffffff;
+            --text-color: #4a3728;
+            --primary-color: #e06d3b;
+            --primary-dark: #b85225;
+            --accent-color: #f7b05b;
+            --border-color: #eedfd2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(184, 82, 37, 0.08);
+            border: 1px solid var(--border-color);
+        }
+
+        .nav-back {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-back i {
+            margin-right: 8px;
+        }
+
+        .nav-back:hover {
+            color: var(--primary-dark);
+        }
+
+        h1 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            text-align: center;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #8c7361;
+            margin-bottom: 15px;
+        }
+
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 15px;
+            font-size: 0.9rem;
+            color: #8c7361;
+            margin-bottom: 25px;
+        }
+
+        .meta-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .wake-lock-panel {
+            background-color: #fff6ee;
+            border: 1px solid #ffd8b3;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .toggle-container {
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            gap: 12px;
+            user-select: none;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 4px; bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        .status-text {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .error-message {
+            color: #d9381e;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: none;
+            padding: 0 10px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin: 25px 0 15px;
+            border-bottom: 2px solid #fff0e0;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            color: var(--primary-dark);
+            font-size: 1rem;
+            margin: 18px 0 4px;
+        }
+
+        .ingredient-list {
+            list-style: none;
+        }
+
+        .ingredient-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border-color);
+            cursor: pointer;
+        }
+
+        .ingredient-item input[type="checkbox"] {
+            margin-right: 12px;
+            margin-top: 5px;
+            accent-color: var(--primary-color);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .ingredient-item.checked span {
+            text-decoration: line-through;
+            color: #a69282;
+        }
+
+        .ingredient-item small {
+            display: block;
+            color: #8c7361;
+            font-size: 0.85rem;
+        }
+
+        .step-list {
+            counter-reset: step;
+        }
+
+        .step-item {
+            position: relative;
+            padding-left: 45px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .step-item::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0; top: 2px;
+            width: 28px; height: 28px;
+            background-color: #fff0e0;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .step-item.completed {
+            color: #a69282;
+        }
+
+        .step-item.completed::before {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .tip-badge {
+            background-color: #fff6ee;
+            color: var(--primary-dark);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            border: 1px solid #ffd8b3;
+        }
+
+        .tip-badge i {
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i> Retour au Cookbook</a>
+
+    <h1>Fish Tacos façon Baja à la Sole</h1>
+    <p class="intro">Sole croustillante en pâte à la bière, chou à la lime, pico de gallo et deux crèmes : une relevée, une toute douce.</p>
+
+    <div class="meta-info">
+        <span><i class="fas fa-utensils"></i> 4 portions (12 tacos)</span>
+        <span><i class="fas fa-clock"></i> Environ 45 min</span>
+    </div>
+
+    <div class="wake-lock-panel">
+        <label class="toggle-container">
+            <span class="status-text" id="status-label">Mode Cuisine désactivé</span>
+            <div class="switch">
+                <input type="checkbox" id="wakeLockToggle">
+                <span class="slider"></span>
+            </div>
+        </label>
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+
+    <h2>Ingrédients</h2>
+
+    <h3>Poisson et pâte à la bière</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>600 g</strong> de filets de sole</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>40 g</strong> de farine tout usage <small>pour enrober le poisson</small></span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>150 g</strong> de farine tout usage <small>pour la pâte</small></span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>40 g</strong> de fécule de maïs</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 c. à thé</strong> de poudre à pâte</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 c. à thé</strong> de paprika doux <small>ou de poudre de chili, pour une version plus relevée</small></span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>½ c. à thé</strong> de cumin moulu</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 c. à thé</strong> de sel</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>240 ml</strong> de bière blonde mexicaine très froide <small>ou d’eau pétillante très froide</small></span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>750 ml</strong> d’huile de canola <small>pour la friture</small></span>
+        </li>
+    </ul>
+
+    <h3>Chou à la lime</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>250 g</strong> de chou vert ou rouge, émincé finement</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>2 c. à soupe</strong> de jus de lime</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>10 g</strong> de coriandre fraîche, hachée</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 pincée</strong> de sel</span>
+        </li>
+    </ul>
+
+    <h3>Pico de gallo</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>3</strong> tomates, en petits dés</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>½</strong> petit oignon rouge, haché finement</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1</strong> jalapeño, épépiné et haché <small>à ajouter après avoir réservé la portion enfant</small></span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>10 g</strong> de coriandre fraîche, hachée</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 c. à soupe</strong> de jus de lime</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 pincée</strong> de sel</span>
+        </li>
+    </ul>
+
+    <h3>Crème chipotle-lime (adultes)</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>80 ml</strong> de mayonnaise</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>80 ml</strong> de crème sure</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 c. à soupe</strong> de piment chipotle en sauce adobo, haché</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 c. à soupe</strong> de jus de lime</span>
+        </li>
+    </ul>
+
+    <h3>Crème douce lime et miel (enfants)</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>3 c. à soupe</strong> de crème sure</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 c. à soupe</strong> de mayonnaise</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 c. à thé</strong> de miel</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 c. à thé</strong> de jus de lime</span>
+        </li>
+    </ul>
+
+    <h3>Service</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>12</strong> petites tortillas de maïs</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1</strong> avocat, tranché</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1</strong> lime, en quartiers</span>
+        </li>
+    </ul>
+
+    <h3>Garnitures douces au choix (enfants)</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span>Guacamole simple <small>avocat écrasé, lime et une pincée de sel</small></span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span>Maïs sucré en grains</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span>Mangue ou concombre, en petits dés</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span>Tomates en dés nature</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span>Fromage doux râpé</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span>Ketchup ou sauce tartare douce</span>
+        </li>
+    </ul>
+
+    <h2>Préparation</h2>
+    <div class="step-list">
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Crèmes :</strong> Mélanger séparément les ingrédients de la crème chipotle-lime et ceux de la crème douce lime et miel. Réserver au froid.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Chou et pico de gallo :</strong> Mélanger le chou avec le jus de lime, la coriandre et le sel. Pour le pico, réserver d’abord une portion de tomates nature pour les enfants, puis mélanger le reste avec l’oignon, le jalapeño, la coriandre, le jus de lime et le sel.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Sole :</strong> Retirer les arêtes restantes, bien éponger les filets, puis les couper en lanières d’environ 3 cm. Plier en deux les filets très minces. Enrober légèrement de farine et secouer l’excédent.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Huile :</strong> Verser l’huile dans une casserole profonde à fond épais, sans dépasser la mi-hauteur. Chauffer à feu moyen-vif jusqu’à 185 °C (365 °F), sans jamais la laisser sans surveillance.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Pâte :</strong> Juste avant de frire, fouetter la farine, la fécule, la poudre à pâte, le paprika, le cumin et le sel. Ajouter la bière et mélanger à peine : quelques grumeaux sont parfaits.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Friture :</strong> Tremper le poisson dans la pâte, égoutter l’excédent et frire 4 ou 5 morceaux à la fois, 2 à 3 min, en retournant à mi-cuisson. La pâte doit être dorée et la chair se défaire facilement. Égoutter sur une grille et laisser l’huile remonter en température entre les fournées.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Tortillas :</strong> Chauffer les tortillas dans une poêle sèche bien chaude, environ 30 secondes par côté, puis les garder au chaud dans un linge propre.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Service :</strong> Garnir de chou, de poisson, de pico, d’avocat et de crème chipotle-lime. Pour les enfants, laisser tiédir le poisson quelques minutes, puis servir avec la crème douce et les garnitures au choix dans de petits bols.
+        </div>
+    </div>
+
+    <div class="tip-badge">
+        <i class="fas fa-child"></i>
+        <span><strong>Version enfant :</strong> Le paprika doux garde la pâte sans piquant. Réserver le jalapeño et la crème chipotle-lime aux adultes, et omettre l’oignon cru au besoin.</span>
+    </div>
+    <div class="tip-badge">
+        <i class="fas fa-lightbulb"></i>
+        <span><strong>Version poêlée :</strong> Omettre la pâte. Assaisonner la sole de paprika, de cumin et de sel, l’enrober de farine et la cuire 1 à 2 min par côté dans un peu d’huile.</span>
+    </div>
+    <div class="tip-badge">
+        <i class="fas fa-fire-extinguisher"></i>
+        <span><strong>Feu d’huile :</strong> Couper le feu et couvrir d’un couvercle. Ne jamais verser d’eau.</span>
+    </div>
+</div>
+
+<script>
+    let wakeLock = null;
+    const toggle = document.getElementById('wakeLockToggle');
+    const label = document.getElementById('status-label');
+    const errorDiv = document.getElementById('errorMessage');
+
+    async function requestWakeLock() {
+        try {
+            wakeLock = await navigator.wakeLock.request('screen');
+            label.textContent = "⚙️ Mode Cuisine activé (Écran allumé)";
+            label.style.color = "#e06d3b";
+            errorDiv.style.display = 'none';
+
+            wakeLock.addEventListener('release', () => {
+                if(!toggle.checked) {
+                    label.textContent = "Mode Cuisine désactivé";
+                    label.style.color = "inherit";
+                }
+            });
+        } catch (err) {
+            toggle.checked = false;
+            label.textContent = "Erreur de verrouillage";
+            errorDiv.style.display = 'block';
+            errorDiv.innerHTML = `⚠️ Impossible de garder l'écran allumé.<br>Raison : ${err.message}<br><small>Note : GitHub Pages (HTTPS) est requis sur mobile.</small>`;
+        }
+    }
+
+    function handleRelease() {
+        if (wakeLock !== null) {
+            wakeLock.release();
+            wakeLock = null;
+        }
+        label.textContent = "Mode Cuisine désactivé";
+        label.style.color = "inherit";
+    }
+
+    toggle.addEventListener('change', (e) => {
+        if (e.target.checked) {
+            requestWakeLock();
+        } else {
+            handleRelease();
+        }
+    });
+
+    document.addEventListener('visibilitychange', async () => {
+        if (wakeLock !== null && document.visibilityState === 'visible' && toggle.checked) {
+            await requestWakeLock();
+        }
+    });
+
+    function toggleItem(event, el) {
+        const cb = el.querySelector('input[type="checkbox"]');
+        if (event.target !== cb) {
+            cb.checked = !cb.checked;
+        }
+        if (cb.checked) el.classList.add('checked');
+        else el.classList.remove('checked');
+    }
+
+    function toggleStep(el) {
+        el.classList.toggle('completed');
+    }
+</script>
+
+</body>
+</html>
