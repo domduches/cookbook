@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bûche de Noël à la Poire et au Chocolat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #fcf8f2;
+            --card-bg: #ffffff;
+            --text-color: #4a3728;
+            --primary-color: #e06d3b;
+            --primary-dark: #b85225;
+            --accent-color: #f7b05b;
+            --border-color: #eedfd2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(184, 82, 37, 0.08);
+            border: 1px solid var(--border-color);
+        }
+
+        .nav-back {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-back i {
+            margin-right: 8px;
+        }
+
+        .nav-back:hover {
+            color: var(--primary-dark);
+        }
+
+        h1 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            text-align: center;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #8c7361;
+            margin-bottom: 15px;
+        }
+
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 15px;
+            font-size: 0.9rem;
+            color: #8c7361;
+            margin-bottom: 25px;
+        }
+
+        .meta-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .wake-lock-panel {
+            background-color: #fff6ee;
+            border: 1px solid #ffd8b3;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .toggle-container {
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            gap: 12px;
+            user-select: none;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 4px; bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        .status-text {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .error-message {
+            color: #d9381e;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: none;
+            padding: 0 10px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin: 25px 0 15px;
+            border-bottom: 2px solid #fff0e0;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            color: var(--primary-dark);
+            font-size: 1rem;
+            margin: 18px 0 4px;
+        }
+
+        .ingredient-list {
+            list-style: none;
+        }
+
+        .ingredient-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border-color);
+            cursor: pointer;
+        }
+
+        .ingredient-item input[type="checkbox"] {
+            margin-right: 12px;
+            margin-top: 5px;
+            accent-color: var(--primary-color);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .ingredient-item.checked span {
+            text-decoration: line-through;
+            color: #a69282;
+        }
+
+        .ingredient-item small {
+            display: block;
+            color: #8c7361;
+            font-size: 0.85rem;
+        }
+
+        .step-list {
+            counter-reset: step;
+        }
+
+        .step-item {
+            position: relative;
+            padding-left: 45px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .step-item::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0; top: 2px;
+            width: 28px; height: 28px;
+            background-color: #fff0e0;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .step-item.completed {
+            color: #a69282;
+        }
+
+        .step-item.completed::before {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .tip-badge {
+            background-color: #fff6ee;
+            color: var(--primary-dark);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            border: 1px solid #ffd8b3;
+        }
+
+        .tip-badge i {
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i> Retour au Cookbook</a>
+
+    <h1>Bûche de Noël Poire & Chocolat</h1>
+    <p class="intro">Génoise au cacao, poires pochées à la vanille et ganache au chocolat noir.</p>
+
+    <div class="meta-info">
+        <span><i class="fas fa-utensils"></i> 10 à 12 portions</span>
+        <span><i class="fas fa-clock"></i> 55 min</span>
+        <span><i class="fas fa-hourglass-half"></i> Repos 8 h (une nuit)</span>
+        <span><i class="fas fa-fire"></i> 15 min</span>
+    </div>
+
+    <div class="wake-lock-panel">
+        <label class="toggle-container">
+            <span class="status-text" id="status-label">Mode Cuisine désactivé</span>
+            <div class="switch">
+                <input type="checkbox" id="wakeLockToggle">
+                <span class="slider"></span>
+            </div>
+        </label>
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+
+    <h2>Ingrédients</h2>
+
+    <h3>Poires</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 boîte (796 ml)</strong> de poires au sirop</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1/2 tasse</strong> de sucre</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 c. à thé</strong> d’extrait de vanille</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>2</strong> bâtons de cannelle <small>optionnel</small></span>
+        </li>
+    </ul>
+
+    <h3>Ganache</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>350 g</strong> de chocolat noir</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 tasse</strong> de crème 35 %</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1/2 tasse</strong> du sirop de cuisson des poires</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1/2 tasse</strong> de beurre, à température ambiante</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1/2 tasse</strong> de sirop de maïs clair</span>
+        </li>
+    </ul>
+
+    <h3>Génoise</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 tasse</strong> de farine tout usage</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1/2 tasse</strong> de poudre de cacao</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1/4 c. à thé</strong> de bicarbonate de soude</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1/2 c. à thé</strong> de poudre à pâte</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 pincée</strong> de sel</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1/2 tasse</strong> de sucre</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1/4 tasse</strong> de cassonade</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1</strong> œuf, blanc et jaune séparés <small>la recette originale indique 1 œuf, mais parle ensuite « des » blancs et jaunes</small></span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1/4 tasse</strong> d’huile de canola</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1/4 tasse</strong> de crème sure</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span>Un peu d’extrait de vanille <small>quantité non précisée dans la recette originale</small></span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1/2 tasse</strong> de café chaud</span>
+        </li>
+    </ul>
+
+    <h2>Préparation</h2>
+    <div class="step-list">
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Poires :</strong> Verser la boîte entière dans une casserole avec le sucre, la vanille et la cannelle. Porter à ébullition, puis laisser mijoter 40 min à feu doux. Refroidir. Mettre 1/2 tasse de sirop de côté et couper les poires en tranches fines.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Ganache :</strong> Chauffer la crème et le sirop réservé à feu doux, puis verser sur le chocolat. Attendre 2 min et mélanger. Ajouter le beurre et le sirop de maïs. Réfrigérer au moins 2 h.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Four :</strong> Préchauffer à 350 °F (180 °C). Couvrir une plaque de 9 x 13 po de papier parchemin.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Mélange sec :</strong> Combiner la farine, le cacao, le bicarbonate, la poudre à pâte et le sel.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Blanc en neige :</strong> Fouetter le blanc d’œuf avec la cassonade jusqu’à ce qu’il soit ferme.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Pâte :</strong> Dans un autre bol, mélanger le jaune, le sucre, l’huile, la crème sure et la vanille. Ajouter le mélange sec et le café chaud, puis plier délicatement le blanc en neige dans la pâte.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Cuisson :</strong> Étaler sur la plaque et cuire 15 min. Démouler sur une nouvelle feuille de papier parchemin et laisser tiédir.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Roulage :</strong> Étendre une mince couche de ganache en gardant 1 po (2,5 cm) libre au bord. Répartir les poires, puis rouler en s’aidant du papier. Couvrir et réfrigérer toute la nuit.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Finition :</strong> Le lendemain, napper la bûche avec le reste de la ganache.
+        </div>
+    </div>
+
+    <div class="tip-badge">
+        <i class="fas fa-lightbulb"></i>
+        <span><strong>Conservation :</strong> 3 à 4 jours au réfrigérateur. Se congèle.</span>
+    </div>
+    <div class="tip-badge">
+        <i class="fas fa-link"></i>
+        <span><strong>Source :</strong> <a href="https://www.troisfoisparjour.com/fr/themes/noel/buche-de-noel-a-la-poire-au-chocolat/" style="color: inherit;">Trois fois par jour</a></span>
+    </div>
+</div>
+
+<script>
+    let wakeLock = null;
+    const toggle = document.getElementById('wakeLockToggle');
+    const label = document.getElementById('status-label');
+    const errorDiv = document.getElementById('errorMessage');
+
+    async function requestWakeLock() {
+        try {
+            wakeLock = await navigator.wakeLock.request('screen');
+            label.textContent = "⚙️ Mode Cuisine activé (Écran allumé)";
+            label.style.color = "#e06d3b";
+            errorDiv.style.display = 'none';
+
+            wakeLock.addEventListener('release', () => {
+                if(!toggle.checked) {
+                    label.textContent = "Mode Cuisine désactivé";
+                    label.style.color = "inherit";
+                }
+            });
+        } catch (err) {
+            toggle.checked = false;
+            label.textContent = "Erreur de verrouillage";
+            errorDiv.style.display = 'block';
+            errorDiv.innerHTML = `⚠️ Impossible de garder l'écran allumé.<br>Raison : ${err.message}<br><small>Note : GitHub Pages (HTTPS) est requis sur mobile.</small>`;
+        }
+    }
+
+    function handleRelease() {
+        if (wakeLock !== null) {
+            wakeLock.release();
+            wakeLock = null;
+        }
+        label.textContent = "Mode Cuisine désactivé";
+        label.style.color = "inherit";
+    }
+
+    toggle.addEventListener('change', (e) => {
+        if (e.target.checked) {
+            requestWakeLock();
+        } else {
+            handleRelease();
+        }
+    });
+
+    document.addEventListener('visibilitychange', async () => {
+        if (wakeLock !== null && document.visibilityState === 'visible' && toggle.checked) {
+            await requestWakeLock();
+        }
+    });
+
+    function toggleItem(event, el) {
+        const cb = el.querySelector('input[type="checkbox"]');
+        if (event.target !== cb) {
+            cb.checked = !cb.checked;
+        }
+        if (cb.checked) el.classList.add('checked');
+        else el.classList.remove('checked');
+    }
+
+    function toggleStep(el) {
+        el.classList.toggle('completed');
+    }
+</script>
+
+</body>
+</html>
