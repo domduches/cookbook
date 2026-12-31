@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ragoût de Jarrets de Porc et Boulettes (Grosse Recette)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #fcf8f2;
+            --card-bg: #ffffff;
+            --text-color: #4a3728;
+            --primary-color: #e06d3b;
+            --primary-dark: #b85225;
+            --accent-color: #f7b05b;
+            --border-color: #eedfd2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(184, 82, 37, 0.08);
+            border: 1px solid var(--border-color);
+        }
+
+        .nav-back {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-back i {
+            margin-right: 8px;
+        }
+
+        .nav-back:hover {
+            color: var(--primary-dark);
+        }
+
+        h1 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            text-align: center;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #8c7361;
+            margin-bottom: 15px;
+        }
+
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 15px;
+            font-size: 0.9rem;
+            color: #8c7361;
+            margin-bottom: 25px;
+        }
+
+        .meta-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .wake-lock-panel {
+            background-color: #fff6ee;
+            border: 1px solid #ffd8b3;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .toggle-container {
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            gap: 12px;
+            user-select: none;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 4px; bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        .status-text {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .error-message {
+            color: #d9381e;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: none;
+            padding: 0 10px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin: 25px 0 15px;
+            border-bottom: 2px solid #fff0e0;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            color: var(--primary-dark);
+            font-size: 1rem;
+            margin: 18px 0 4px;
+        }
+
+        .ingredient-list {
+            list-style: none;
+        }
+
+        .ingredient-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border-color);
+            cursor: pointer;
+        }
+
+        .ingredient-item input[type="checkbox"] {
+            margin-right: 12px;
+            margin-top: 5px;
+            accent-color: var(--primary-color);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .ingredient-item.checked span {
+            text-decoration: line-through;
+            color: #a69282;
+        }
+
+        .ingredient-item small {
+            display: block;
+            color: #8c7361;
+            font-size: 0.85rem;
+        }
+
+        .step-list {
+            counter-reset: step;
+        }
+
+        .step-item {
+            position: relative;
+            padding-left: 45px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .step-item::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0; top: 2px;
+            width: 28px; height: 28px;
+            background-color: #fff0e0;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .step-item.completed {
+            color: #a69282;
+        }
+
+        .step-item.completed::before {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .tip-badge {
+            background-color: #fff6ee;
+            color: var(--primary-dark);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            border: 1px solid #ffd8b3;
+        }
+
+        .tip-badge i {
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i> Retour au Cookbook</a>
+
+    <h1>Ragoût de Jarrets de Porc et Boulettes (Grosse Recette)</h1>
+    <p class="intro">Le classique des Fêtes, version 5 kg de jarrets, réparti sur 2 jours : boulettes et jarrets la veille, sauce au roux brun le lendemain.</p>
+
+    <div class="meta-info">
+        <span><i class="fas fa-utensils"></i> Environ 20 portions</span>
+        <span><i class="fas fa-calendar-day"></i> Jour 1 : 6 à 7 h</span>
+        <span><i class="fas fa-hourglass-half"></i> Repos une nuit</span>
+        <span><i class="fas fa-calendar-check"></i> Jour 2 : 2 h</span>
+        <span><i class="fas fa-fire"></i> Four 165 °C (325 °F)</span>
+    </div>
+
+    <div class="wake-lock-panel">
+        <label class="toggle-container">
+            <span class="status-text" id="status-label">Mode Cuisine désactivé</span>
+            <div class="switch">
+                <input type="checkbox" id="wakeLockToggle">
+                <span class="slider"></span>
+            </div>
+        </label>
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+
+    <h2>Ingrédients</h2>
+
+    <h3>Boulettes</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 kg (2 lb)</strong> de porc haché</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>250 ml (1 tasse)</strong> d’oignons hachés finement</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>4</strong> œufs</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>125 ml (1/2 tasse)</strong> de crème 35 %</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>150 ml (2/3 tasse)</strong> de chapelure</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>4</strong> gousses d’ail hachées</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>20 ml (4 c. à thé)</strong> de sel</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>2 pincées</strong> de clou de girofle moulu</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>2 pincées</strong> de cannelle moulue</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>2 pincées</strong> de muscade fraîchement moulue</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span>Poivre du moulin, au goût</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>180 ml (3/4 tasse)</strong> d’huile de canola <small>environ 60 ml pour saisir les jarrets, le reste pour les boulettes</small></span>
+        </li>
+    </ul>
+
+    <h3>Ragoût de jarrets</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>5 kg (11 lb)</strong> de jarrets de porc frais, en tronçons de 5 cm (2 po) <small>non fumés et non salés</small></span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>675 g (1 1/2 lb)</strong> d’oignons avec la peau, coupés en 2 et brûlés à la poêle</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>675 g (1 1/2 lb)</strong> de carottes en gros morceaux</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>675 g (1 1/2 lb)</strong> de pommes de terre grelots</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>9</strong> gousses d’ail</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>3 pointes</strong> de cannelle moulue</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>3 pointes</strong> de clou de girofle moulu</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>3 pointes</strong> de sarriette séchée</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 1/2 bouquet</strong> de persil frais, ficelé</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>1 1/2 bouquet</strong> de sarriette ou de thym frais, ficelé</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span>Eau froide, pour mouiller à hauteur</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span>Sel et poivre, au goût</span>
+        </li>
+    </ul>
+
+    <h3>Roux brun</h3>
+    <ul class="ingredient-list">
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>930 ml (3 3/4 tasses)</strong> de farine tout usage non blanchie</span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>540 ml (2 1/4 tasses)</strong> de gras de porc figé, récupéré sur le bouillon <small>compléter avec du saindoux ou du beurre au besoin</small></span>
+        </li>
+        <li class="ingredient-item" onclick="toggleItem(event, this)">
+            <input type="checkbox">
+            <span><strong>6 l (24 tasses)</strong> de bouillon de cuisson des jarrets</span>
+        </li>
+    </ul>
+
+    <h2>Jour 1 : boulettes et jarrets</h2>
+    <div class="step-list">
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Boulettes :</strong> Mélanger tous les ingrédients des boulettes, sauf l’huile. Façonner des boulettes d’environ 15 ml (1 c. à soupe), couvrir et réfrigérer jusqu’au lendemain (24 h).
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Saisir les jarrets :</strong> Préchauffer le four à 165 °C (325 °F), grille au centre. Saler et poivrer les jarrets, puis bien les colorer en plusieurs fois dans environ 60 ml d’huile. Les répartir dans 2 grands chaudrons.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Cuisson :</strong> Répartir le reste des ingrédients du ragoût entre les 2 chaudrons et couvrir d’eau froide à hauteur. Porter à ébullition, couvrir et cuire au four de 3 à 4 h, jusqu’à ce que la viande se détache de l’os.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Légumes :</strong> Retirer les carottes et les pommes de terre dès qu’elles sont cuites (vérifier après 20 min). Les réfrigérer.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Désosser :</strong> Retirer la viande et les oignons, puis étaler sur des plaques pour tiédir plus vite. Garder la viande, la couenne et la chair des oignons. Réfrigérer.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Bouillon :</strong> Filtrer au tamis fin, séparer en plusieurs petits contenants peu profonds, refroidir dans un bain d’eau glacée et réfrigérer toute la nuit. Le tout doit être au frigo dans les 2 h.
+        </div>
+    </div>
+
+    <h2>Jour 2 : sauce et cuisson finale</h2>
+    <div class="step-list">
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Dégraisser :</strong> Retirer le gras figé et en garder 540 ml (2 1/4 tasses), en complétant avec du saindoux ou du beurre au besoin. Bien racler la gelée collée dessous pour éviter les éclaboussures.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Boulettes :</strong> Réchauffer le bouillon. Dorer légèrement les boulettes en 3 ou 4 fois dans le reste de l’huile, puis les laisser mijoter 10 min dans le bouillon, en 2 fois (71 °C au centre). Les réserver.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Mesurer :</strong> Prélever 6 l (24 tasses) de bouillon chaud. Compléter avec de l’eau s’il en manque.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Roux brun :</strong> Faire fondre le gras, ajouter la farine et cuire à feu moyen en remuant sans arrêt, jusqu’à une couleur noisette. Compter plus de temps que pour une petite quantité.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Sauce :</strong> Verser le bouillon graduellement en fouettant, puis cuire doucement 5 min. Utiliser un chaudron d’au moins 12 l, ou diviser le roux et le bouillon également entre 2 chaudrons.
+        </div>
+        <div class="step-item" onclick="toggleStep(this)">
+            <strong>Finition :</strong> Couper les pommes de terre en 4 et les carottes en morceaux. Les ajouter à la sauce avec la viande, les oignons et les boulettes. Laisser mijoter doucement de 15 à 20 min (74 °C au centre). Rectifier l’assaisonnement.
+        </div>
+    </div>
+
+    <div class="tip-badge">
+        <i class="fas fa-link"></i>
+        <span><strong>Source :</strong> <a href="https://ici.radio-canada.ca/recettes/2367/ragout-pattes-cochon" style="color: inherit;">Radio-Canada</a>, quantités et étapes adaptées. <a href="ragout_pattes_cochon_boulettes.html" style="color: inherit;">Voir la version de base</a></span>
+    </div>
+    <div class="tip-badge">
+        <i class="fas fa-scale-balanced"></i>
+        <span><strong>Quantités :</strong> boulettes x 2, sauce et légumes x 3. Les jarrets donnent plus de viande que les pieds. Portions estimées.</span>
+    </div>
+</div>
+
+<script>
+    let wakeLock = null;
+    const toggle = document.getElementById('wakeLockToggle');
+    const label = document.getElementById('status-label');
+    const errorDiv = document.getElementById('errorMessage');
+
+    async function requestWakeLock() {
+        try {
+            wakeLock = await navigator.wakeLock.request('screen');
+            label.textContent = "⚙️ Mode Cuisine activé (Écran allumé)";
+            label.style.color = "#e06d3b";
+            errorDiv.style.display = 'none';
+
+            wakeLock.addEventListener('release', () => {
+                if(!toggle.checked) {
+                    label.textContent = "Mode Cuisine désactivé";
+                    label.style.color = "inherit";
+                }
+            });
+        } catch (err) {
+            toggle.checked = false;
+            label.textContent = "Erreur de verrouillage";
+            errorDiv.style.display = 'block';
+            errorDiv.innerHTML = `⚠️ Impossible de garder l'écran allumé.<br>Raison : ${err.message}<br><small>Note : GitHub Pages (HTTPS) est requis sur mobile.</small>`;
+        }
+    }
+
+    function handleRelease() {
+        if (wakeLock !== null) {
+            wakeLock.release();
+            wakeLock = null;
+        }
+        label.textContent = "Mode Cuisine désactivé";
+        label.style.color = "inherit";
+    }
+
+    toggle.addEventListener('change', (e) => {
+        if (e.target.checked) {
+            requestWakeLock();
+        } else {
+            handleRelease();
+        }
+    });
+
+    document.addEventListener('visibilitychange', async () => {
+        if (wakeLock !== null && document.visibilityState === 'visible' && toggle.checked) {
+            await requestWakeLock();
+        }
+    });
+
+    function toggleItem(event, el) {
+        const cb = el.querySelector('input[type="checkbox"]');
+        if (event.target !== cb) {
+            cb.checked = !cb.checked;
+        }
+        if (cb.checked) el.classList.add('checked');
+        else el.classList.remove('checked');
+    }
+
+    function toggleStep(el) {
+        el.classList.toggle('completed');
+    }
+</script>
+
+</body>
+</html>
